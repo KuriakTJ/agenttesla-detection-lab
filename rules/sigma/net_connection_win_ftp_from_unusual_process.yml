@@ -1,0 +1,37 @@
+title: Outbound FTP Connection From Unusual Process
+id: 6c1f2a9e-4b7d-4e35-9a1c-3d8f0b2e7a41
+status: experimental
+description: |
+    Detects a process outside the usual install locations opening an outbound FTP (TCP/21) connection.
+    AgentTesla builds that use FTP exfiltration log in to an attacker-controlled FTP server seconds after launch.
+    Built from behaviour observed when detonating AgentTesla Sample 1 (SHA-256 fd0d2301...cb2ef1eeb).
+references:
+    - https://attack.mitre.org/techniques/T1048/003/
+author: Kuriak Tom Jacob, Shrihari V, Kalyani Manoj, Arya Kiran Parge
+date: 2026-10-29
+tags:
+    - attack.exfiltration
+    - attack.t1048.003
+logsource:
+    category: network_connection
+    product: windows
+detection:
+    selection:
+        Initiated: 'true'
+        DestinationPort: 21
+    filter_main_program_files:
+        Image|startswith:
+            - 'C:\Program Files\'
+            - 'C:\Program Files (x86)\'
+    filter_main_known_clients:
+        Image|endswith:
+            - '\filezilla.exe'
+            - '\WinSCP.exe'
+            - '\CoreFTP.exe'
+            - '\FlashFXP.exe'
+            - '\SmartFTP.exe'
+    condition: selection and not 1 of filter_main_*
+falsepositives:
+    - Portable FTP clients or scripts run from user folders
+    - Legacy line-of-business software that uploads over plain FTP
+level: medium

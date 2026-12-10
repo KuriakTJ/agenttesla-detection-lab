@@ -1,0 +1,41 @@
+title: Public IP Lookup Service Queried By Non-Browser Process
+id: 2d9b7e41-0f3a-4c6e-8b52-7a1e9c4d3f08
+status: experimental
+description: |
+    Detects a process other than a web browser resolving a public "what is my IP" service.
+    AgentTesla queries ip-api.com (/line/?fields=hosting) before exfiltrating, to learn its external IP
+    and whether it runs on hosting or sandbox infrastructure.
+    Built from behaviour observed when detonating AgentTesla Sample 1.
+references:
+    - https://attack.mitre.org/techniques/T1016/
+author: Kuriak Tom Jacob, Shrihari V, Kalyani Manoj, Arya Kiran Parge
+date: 2026-10-29
+tags:
+    - attack.discovery
+    - attack.t1016
+logsource:
+    category: dns_query
+    product: windows
+detection:
+    selection:
+        QueryName|endswith:
+            - 'ip-api.com'
+            - 'api.ipify.org'
+            - 'checkip.amazonaws.com'
+            - 'icanhazip.com'
+            - 'ifconfig.me'
+            - 'ipinfo.io'
+            - 'checkip.dyndns.org'
+            - 'wtfismyip.com'
+    filter_main_browsers:
+        Image|endswith:
+            - '\chrome.exe'
+            - '\msedge.exe'
+            - '\firefox.exe'
+            - '\brave.exe'
+            - '\opera.exe'
+            - '\iexplore.exe'
+    condition: selection and not 1 of filter_main_*
+falsepositives:
+    - Software that checks its public IP (VPN clients, games, monitoring agents)
+level: medium

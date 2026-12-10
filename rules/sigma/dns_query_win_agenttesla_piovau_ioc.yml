@@ -1,0 +1,25 @@
+title: AgentTesla FTP Exfiltration Domain Resolved (piovau.com)
+id: 8b2e6f90-3c4a-4d17-9e05-b1c7a8d4f263
+status: experimental
+description: |
+    Detects resolution of the FTP exfiltration host recovered from AgentTesla Sample 1
+    (SHA-256 fd0d23011657d0185f6e4fb5fe57eb7894c9fc606b9ae5fc6b977efcb2ef1eeb).
+    Indicator-based: precise, but the attacker can change it at any time.
+references:
+    - https://attack.mitre.org/techniques/T1048/003/
+author: Kuriak Tom Jacob, Shrihari V, Kalyani Manoj, Arya Kiran Parge
+date: 2026-10-29
+tags:
+    - attack.exfiltration
+    - attack.t1048.003
+    - detection.threat-hunting
+logsource:
+    category: dns_query
+    product: windows
+detection:
+    selection:
+        QueryName|endswith: 'piovau.com'
+    condition: selection
+falsepositives:
+    - Unlikely
+level: high

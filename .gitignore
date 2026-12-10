@@ -1,0 +1,15 @@
+# Never commit malware or archives that might contain it
+*.exe
+*.dll
+*.bin
+*.zip
+*.7z
+*.rar
+*.vir
+*.malware
+
+# Raw captures can be huge; commit filtered versions only
+*.pml
+*_procmon.csv
+*.pcap
+*.pcapng

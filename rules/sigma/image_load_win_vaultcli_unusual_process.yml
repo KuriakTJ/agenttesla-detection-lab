@@ -1,0 +1,29 @@
+title: Windows Vault Library Loaded By Process Outside System Paths
+id: 9a4e3c17-5d2b-4f80-a6c9-1e7b2d0f8c55
+status: experimental
+description: |
+    Detects vaultcli.dll (the Windows Credential Vault client) being loaded by a process that does not run
+    from Windows or Program Files. Credential stealers such as AgentTesla load it to enumerate saved Windows
+    and web credentials. Built from behaviour observed when detonating AgentTesla Sample 1.
+references:
+    - https://attack.mitre.org/techniques/T1555/004/
+author: Kuriak Tom Jacob, Shrihari V, Kalyani Manoj, Arya Kiran Parge
+date: 2026-10-29
+tags:
+    - attack.credential-access
+    - attack.t1555.004
+logsource:
+    category: image_load
+    product: windows
+detection:
+    selection:
+        ImageLoaded|endswith: '\vaultcli.dll'
+    filter_main_system:
+        Image|startswith:
+            - 'C:\Windows\'
+            - 'C:\Program Files\'
+            - 'C:\Program Files (x86)\'
+    condition: selection and not 1 of filter_main_*
+falsepositives:
+    - Portable password managers or backup tools run from user folders
+level: medium

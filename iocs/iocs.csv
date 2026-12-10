@@ -1,0 +1,7 @@
+type,value,context,source
+sha256,fd0d23011657d0185f6e4fb5fe57eb7894c9fc606b9ae5fc6b977efcb2ef1eeb,AgentTesla Sample 1,MalwareBazaar
+domain,ftp[.]piovau[.]com,FTP exfiltration server,INetSim DNS + FTP log
+account,[redacted]@piovau[.]com,Hard-coded FTP login (credentials withheld),INetSim FTP log
+url,hxxp://ip-api[.]com/line/?fields=hosting,External IP and hosting check (legitimate service abused),INetSim HTTP log
+detection,Trojan:MSIL/AgentTesla.CCHS!MTB,Microsoft Defender signature,Windows Security protection history
+file_path,C:\drivers\etc\hosts,Malformed hosts-file path written by the sample,Procmon
