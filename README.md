@@ -4,7 +4,7 @@ End-to-end analysis of one AgentTesla sample: static analysis, reverse engineeri
 
 > **No malware is stored in this repository.** Samples are referenced by SHA-256 only and can be obtained from [MalwareBazaar](https://bazaar.abuse.ch/) for research use. Domains are defanged. Attacker credentials recovered during analysis are redacted.
 
-
+Kuriak Tom Jacob
 ---
 
 ## Contents
